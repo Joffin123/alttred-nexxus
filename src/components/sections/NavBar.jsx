@@ -5,6 +5,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import MagBtn from "@/components/MagBtn";
 import { NAV_LINKS } from "@/data";
 
+// "/#x" works from any page (home scrolls, inner pages navigate home first)
+const hrefFor = (l) => (l === "Careers" ? "/careers" : `/#${l.toLowerCase()}`);
+
 export default function NavBar() {
   const [scrolled,  setScrolled]  = useState(false);
   const [menuOpen,  setMenuOpen]  = useState(false);
@@ -37,7 +40,7 @@ export default function NavBar() {
       >
         {/* Logo — flex-1 left */}
         <div className="flex-1 flex items-center">
-          <a href="#hero" onClick={close} aria-label="Alttred Nexxus — home"
+          <a href="/" onClick={close} aria-label="Alttred Nexxus — home"
             className="flex items-center hover:opacity-60 transition-opacity relative z-50">
             <img
               src="/new-logo.svg"
@@ -52,7 +55,7 @@ export default function NavBar() {
         {/* Desktop links — centered */}
         <div className="hidden md:flex items-center gap-10">
           {NAV_LINKS.map((l) => (
-            <a key={l} href={`#${l.toLowerCase()}`}
+            <a key={l} href={hrefFor(l)}
               className="group relative py-1 text-[15px] font-sans font-medium tracking-normal text-white/85 hover:text-white transition-colors duration-300">
               {l}
               <span className="absolute left-0 -bottom-0.5 h-px w-full bg-white origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
@@ -64,7 +67,7 @@ export default function NavBar() {
         <div className="flex-1 flex items-center justify-end gap-5">
           <div className="hidden md:block">
             <MagBtn>
-              <a href="#talk"
+              <a href="/#talk"
                 className="inline-block rounded-full border border-white/40 px-6 py-2.5 text-[14px] font-sans font-medium tracking-normal text-white hover:bg-white hover:text-black hover:border-white transition-colors duration-300">
                 Let&apos;s talk
               </a>
@@ -102,7 +105,7 @@ export default function NavBar() {
             {NAV_LINKS.map((l, i) => (
               <motion.a
                 key={l}
-                href={`#${l.toLowerCase()}`}
+                href={hrefFor(l)}
                 onClick={close}
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -114,7 +117,7 @@ export default function NavBar() {
             ))}
 
             <motion.a
-              href="#talk"
+              href="/#talk"
               onClick={close}
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}

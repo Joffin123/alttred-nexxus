@@ -1,4 +1,4 @@
-export const NAV_LINKS = ["Services", "Projects", "About"];
+export const NAV_LINKS = ["Services", "Projects", "About", "Careers"];
 
 export const PARTNERS = [
   { name: "52 SHUTIQ",          logo: "/clients/52-shutiq-logo.png" },
@@ -96,6 +96,13 @@ export const WORK_GALLERY = {
       title: "Aminu", subtitle: "Performance Creatives & Website Design",
     },
   ],
+  // Full-width closing row — keeps the two columns balanced instead of
+  // leaving a gap under the shorter one
+  feature: {
+    type: "image", src: "/videos/web/plenaire.webp", ratio: "2 / 1", focus: "50% 58%",
+    tag: "Skincare", href: "https://plenaire.in/",
+    title: "Plenaire", subtitle: "Website Design & Development",
+  },
 };
 
 export const SHOWREEL = [

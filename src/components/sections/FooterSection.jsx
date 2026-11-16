@@ -33,10 +33,9 @@ const SOCIALS = [
 ];
 
 const LINKS = [
-  // No careers page yet — opens an email with the subject pre-filled
-  { label: "Careers", href: `mailto:${EMAIL}?subject=Careers` },
-  { label: "About",   href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Careers", href: "/careers" },
+  { label: "About",   href: "/#about" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export default function FooterSection() {
@@ -63,7 +62,7 @@ export default function FooterSection() {
       variants={container}
       initial={reduce ? "show" : "hidden"}
       whileInView="show"
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.05 }}
       className="relative w-full overflow-hidden bg-[#030303] border-t border-neutral-900 text-white"
     >
       {/* Vertical "Alttred" wordmark — full height of the footer, cropped slightly at the edge.

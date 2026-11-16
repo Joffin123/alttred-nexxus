@@ -53,6 +53,7 @@ function GalleryCard({ item }) {
             src={item.src}
             alt={item.title}
             loading="lazy"
+            style={item.focus ? { objectPosition: item.focus } : undefined}
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
         )}
@@ -105,6 +106,11 @@ export default function WorkGallerySection() {
             <GalleryCard key={`r-${i}`} item={item} />
           ))}
         </div>
+      </div>
+
+      {/* Full-width closing row */}
+      <div className="px-6 md:px-14 mt-5 md:mt-7">
+        <GalleryCard item={WORK_GALLERY.feature} />
       </div>
 
     </section>
