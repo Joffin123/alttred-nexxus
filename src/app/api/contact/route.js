@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 const TURNSTILE_SECRET_KEY = process.env.TURNSTILE_SECRET_KEY;
+const LEADS_TO = "sales@alttrednexxus.com";
 
 const transporter = nodemailer.createTransport({
   host: "smtp.gmail.com",
@@ -50,7 +51,7 @@ if (!turnstileResult.success) {
   try {
     await transporter.sendMail({
       from: `"ALTTRED NEXXUS" <${process.env.SMTP_USER}>`,
-      to: process.env.SMTP_USER,
+      to: LEADS_TO,
       replyTo: email,
       subject: `New enquiry from ${name}`,
       html: `

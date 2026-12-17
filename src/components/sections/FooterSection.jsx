@@ -6,8 +6,7 @@ const YELLOW = "#F8EF3B";
 const EASE = [0.22, 1, 0.36, 1];
 
 const EMAIL = "matts@alttrednexxus.com";
-const PHONE_DISPLAY = "+91 63632 02742";
-const PHONE_HREF = "tel:+916363202742";
+const SALES_EMAIL = "sales@alttrednexxus.com";
 
 const SOCIALS = [
   {
@@ -104,8 +103,8 @@ export default function FooterSection() {
               <a href={`mailto:${EMAIL}`} className="w-fit transition-colors duration-300 hover:text-[#F8EF3B]">
                 {EMAIL}
               </a>
-              <a href={PHONE_HREF} className="w-fit transition-colors duration-300 hover:text-[#F8EF3B]">
-                {PHONE_DISPLAY}
+              <a href={`mailto:${SALES_EMAIL}`} className="w-fit transition-colors duration-300 hover:text-[#F8EF3B]">
+                {SALES_EMAIL}
               </a>
               <p>
                 Based in <strong className="font-bold">Bengaluru</strong>
