@@ -3,6 +3,9 @@ export const CAREERS_EMAIL = "sales@alttrednexxus.com";
 // Vercel rejects request bodies over 4.5 MB, so the CV has to stay under that.
 export const MAX_CV_MB = 4;
 
+// Teams shown as filters on /careers, and as options in the form while no roles are open.
+export const TEAMS = ["Design", "Marketing", "Tech"];
+
 // Add or remove roles here and /careers updates itself, counts and filters included.
 // `details` is optional: a role with details expands, a role without goes straight to the form.
 // Add `jdUrl` to a role's details to show its "View full JD" button.

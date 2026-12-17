@@ -10,7 +10,7 @@ import CustomCursor from "@/components/CustomCursor";
 import SmoothScroll from "@/components/SmoothScroll";
 import NavBar from "@/components/sections/NavBar";
 import FooterSection from "@/components/sections/FooterSection";
-import { CAREERS_EMAIL, MAX_CV_MB, OPEN_ROLES } from "@/data/careers";
+import { CAREERS_EMAIL, MAX_CV_MB, OPEN_ROLES, TEAMS } from "@/data/careers";
 
 const EASE = [0.22, 1, 0.36, 1];
 const OPEN_APPLICATION = "Something else";
@@ -267,9 +267,6 @@ function ApplicationForm({ role, onRoleChange }) {
       </label>
       <label className={field}>
         <span className={`${label} !text-[12px] text-[#d4d4d4]`}>Role</span>
-        {OPEN_ROLES.length === 0 ? (
-          <input className={input} name="role" type="text" required value={role} onChange={(e) => onRoleChange(e.target.value)} placeholder="What do you do?" />
-        ) : (
         <span className="relative">
           <select
             className={`${input} appearance-none pr-8 [&>option]:bg-[#030303] [&>option]:text-white ${role ? "" : "!text-[#737373]"}`}
@@ -279,14 +276,13 @@ function ApplicationForm({ role, onRoleChange }) {
             onChange={(e) => onRoleChange(e.target.value)}
           >
             <option value="" disabled>Select a role</option>
-            {OPEN_ROLES.map((r) => (
-              <option key={r.title}>{r.title}</option>
+            {(OPEN_ROLES.length > 0 ? OPEN_ROLES.map((r) => r.title) : TEAMS).map((option) => (
+              <option key={option}>{option}</option>
             ))}
             <option>{OPEN_APPLICATION}</option>
           </select>
           <img src="/icons/chevron-down.svg" alt="" aria-hidden="true" className="pointer-events-none absolute right-0 top-1" />
         </span>
-        )}
       </label>
       <label className={field}>
         <span className={`${label} !text-[12px] text-[#d4d4d4]`}>Portfolio</span>
@@ -336,9 +332,8 @@ export default function CareersPage() {
     transition: { duration: 0.8, ease: EASE, delay },
   });
 
-  const hiring = OPEN_ROLES.length > 0;
   const count = pad(OPEN_ROLES.length);
-  const teams = [...new Set(OPEN_ROLES.map((r) => r.team))];
+  const teams = [...new Set([...TEAMS, ...OPEN_ROLES.map((r) => r.team)])];
   const filters = [
     ["All", OPEN_ROLES.length],
     ...teams.map((t) => [t, OPEN_ROLES.filter((r) => r.team === t).length]),
@@ -368,14 +363,12 @@ export default function CareersPage() {
         {/* Hero */}
         <section aria-labelledby="careers-title" className="relative overflow-hidden bg-[#030303]">
           <div className={`${wrap} relative flex flex-col gap-7 pt-[136px] pb-12 md:gap-11 md:pt-[220px] md:pb-[72px]`}>
-            {hiring && (
             <p className="absolute top-[90px] right-[-4px] origin-top-left -rotate-[8deg] rounded-full bg-[#F8EF3B] px-[18px] pt-2 pb-3 text-[22px] leading-[26px] text-[#030303] md:top-[150px] md:right-[58px] md:px-7 md:pt-[14px] md:pb-[18px] md:text-[clamp(26px,2.65vw,40px)] md:leading-[1.1]" style={hand}>
               we’re hiring!
             </p>
-            )}
 
             <motion.p {...rise()} className="font-sans text-[12px] leading-[18px] tracking-[1.2px] md:text-[14px] md:leading-[21px] md:tracking-[1.12px] font-semibold uppercase text-[#F8EF3B]">
-              {hiring ? `Careers — ${count} open roles` : "Careers — no open roles right now"}
+              Careers — {count} open roles
             </motion.p>
 
             <motion.h1 id="careers-title" {...rise(0.08)} className="font-sans font-light text-[46px] leading-[50px] tracking-[-0.92px] md:text-[clamp(56px,7.43vw,112px)] md:leading-none md:tracking-[-0.02em] text-white">
@@ -421,12 +414,8 @@ export default function CareersPage() {
           </div>
         </section>
 
-        {hiring && (
-          <>
         <Marquee items={MARQUEE_MOBILE} className="py-[14px] md:hidden" track="gap-5 pr-5 text-[22px] leading-7 tracking-[-0.44px]" />
         <Marquee items={MARQUEE_DESKTOP} className="hidden py-5 md:block" track="gap-9 pr-9 text-[34px] leading-10 tracking-[-0.68px]" />
-          </>
-        )}
 
         {/* How we work */}
         <section aria-labelledby="how-we-work" className="bg-white text-[#171717]">
@@ -510,7 +499,6 @@ export default function CareersPage() {
               <h2 id="open-roles-title" className={h2}>
                 Open roles <span className="text-[#8a939c]">({count})</span>
               </h2>
-              {hiring && (
               <div className="no-scrollbar -mx-6 flex gap-2 overflow-x-auto px-6 md:mx-0 md:px-0">
                 {filters.map(([name, n]) => (
                   <button
@@ -528,10 +516,9 @@ export default function CareersPage() {
                   </button>
                 ))}
               </div>
-              )}
             </div>
 
-            {hiring ? (
+            {visible.length > 0 ? (
               <ul className="border-t border-[#dee2e6]">
                 {visible.map((r) => (
                   <RoleRow

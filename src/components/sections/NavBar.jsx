@@ -32,10 +32,10 @@ export default function NavBar() {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 md:px-14 py-3 md:py-5 select-none transition-all duration-500 bg-black md:bg-transparent ${
+        className={`fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 md:px-14 py-3 md:py-5 select-none transition-all duration-500 bg-black ${
           scrolled || menuOpen
             ? "md:bg-[#030303]/90 md:backdrop-blur-md"
-            : ""
+            : "md:bg-transparent"
         }`}
       >
         {/* Logo — flex-1 left */}

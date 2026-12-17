@@ -107,6 +107,14 @@ export default function TestimonialsSection() {
                 <cite className="not-italic">{t.name}</cite>
                 <span className="text-[#7b8794]">{t.role}</span>
               </footer>
+              <a
+                href="#work-gallery"
+                tabIndex={i === index ? 0 : -1}
+                className="group mt-6 flex w-fit items-center gap-2 font-sans font-semibold text-[16px] leading-[22px] lg:mt-9 lg:gap-2.5 lg:text-[17px] lg:leading-[23px]"
+              >
+                More success stories
+                <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+              </a>
             </blockquote>
           ))}
         </div>
