@@ -12,6 +12,15 @@ const transporter = nodemailer.createTransport({
   },
 });
 
+// Visitor input goes into an HTML email, so it must never be read as markup.
+const escapeHtml = (value) =>
+  String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
 export async function POST(req) {
   const { name, email, message, turnstileToken } = await req.json();
   if (!turnstileToken) {
@@ -59,9 +68,9 @@ if (!turnstileResult.success) {
           <h2 style="margin-bottom:4px">New project enquiry</h2>
           <p style="color:#666;font-size:13px;margin-top:0">via ALTTRED NEXXUS contact form</p>
           <table style="width:100%;border-collapse:collapse;margin-top:20px;font-size:14px">
-            <tr><td style="padding:10px 0;border-bottom:1px solid #eee;width:90px;color:#888;vertical-align:top">Name</td><td style="padding:10px 0;border-bottom:1px solid #eee">${name}</td></tr>
-            <tr><td style="padding:10px 0;border-bottom:1px solid #eee;color:#888;vertical-align:top">Email</td><td style="padding:10px 0;border-bottom:1px solid #eee"><a href="mailto:${email}" style="color:#000">${email}</a></td></tr>
-            <tr><td style="padding:10px 0;color:#888;vertical-align:top">Message</td><td style="padding:10px 0;white-space:pre-wrap">${message}</td></tr>
+            <tr><td style="padding:10px 0;border-bottom:1px solid #eee;width:90px;color:#888;vertical-align:top">Name</td><td style="padding:10px 0;border-bottom:1px solid #eee">${escapeHtml(name)}</td></tr>
+            <tr><td style="padding:10px 0;border-bottom:1px solid #eee;color:#888;vertical-align:top">Email</td><td style="padding:10px 0;border-bottom:1px solid #eee"><a href="mailto:${escapeHtml(email)}" style="color:#000">${escapeHtml(email)}</a></td></tr>
+            <tr><td style="padding:10px 0;color:#888;vertical-align:top">Message</td><td style="padding:10px 0;white-space:pre-wrap">${escapeHtml(message)}</td></tr>
           </table>
         </div>
       `,

@@ -5,8 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 const YELLOW = "#F8EF3B";
 const EASE = [0.22, 1, 0.36, 1];
 
-const EMAIL = "matts@alttrednexxus.com";
-const SALES_EMAIL = "sales@alttrednexxus.com";
+const EMAIL = "sales@alttrednexxus.com";
 
 const SOCIALS = [
   {
@@ -102,9 +101,6 @@ export default function FooterSection() {
             >
               <a href={`mailto:${EMAIL}`} className="w-fit transition-colors duration-300 hover:text-[#F8EF3B]">
                 {EMAIL}
-              </a>
-              <a href={`mailto:${SALES_EMAIL}`} className="w-fit transition-colors duration-300 hover:text-[#F8EF3B]">
-                {SALES_EMAIL}
               </a>
               <p>
                 Based in <strong className="font-bold">Bengaluru</strong>

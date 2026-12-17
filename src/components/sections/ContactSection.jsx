@@ -85,10 +85,10 @@ export default function ContactSection() {
                   You can contact enquiries on this mail id
                 </p>
                 <a
-                  href="mailto:matts@alttrednexxus.com"
+                  href="mailto:sales@alttrednexxus.com"
                   className="text-[16px] md:text-[17px] font-sans text-white underline-offset-4 hover:underline transition-colors duration-300"
                 >
-                  matts@alttrednexxus.com
+                  sales@alttrednexxus.com
                 </a>
               </div>
             </div>
