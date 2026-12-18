@@ -24,7 +24,8 @@ import ServicesSection from "@/components/sections/ServicesSection";
 import WorkGallerySection from "@/components/sections/WorkGallerySection";
 // Old "Case Study" block — replaced by CaseStudySection (same content, new design)
 // import ProjectsSection from "@/components/sections/ProjectsSection";
-import TestimonialsSection from "@/components/sections/TestimonialsSection";
+// Testimonials hidden for now — restore once real client quotes are in (src/data/testimonials.js)
+// import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import ContactSection from "@/components/sections/ContactSection";
 import FooterSection from "@/components/sections/FooterSection";
 
@@ -59,7 +60,7 @@ export default function Home() {
                 {/* <ShowreelSection /> */}
                 <WorkGallerySection />
                 {/* <ProjectsSection /> */}
-                <TestimonialsSection />
+                {/* <TestimonialsSection /> */}
                 <ContactSection />
                 <FooterSection />
               </main>
